@@ -1,0 +1,3 @@
+#номер	mqtt	инвентарный	гуид	id сообщения	текст сообщения	среда	класс сообщения	уровень	Зона	адрес	блок	тип	бит	invert_bit
+n	mqtt	invid	unit_guid	msg_id	text	context	class	level	area	addr	block	type	bit	invert_bit
+1		G-000	00000000-0000-0000-0000-000000000001	single_status	Один статус		info	50	LOCAL	single.addr			

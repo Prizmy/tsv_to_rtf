@@ -1,0 +1,6 @@
+#номер	mqtt	инвентарный	гуид	id сообщения	текст сообщения	среда	класс сообщения	уровень	Зона	адрес	блок	тип	бит	invert_bit
+n	mqtt	invid	unit_guid	msg_id	text	context	class	level	area	addr	block	type	bit	invert_bit
+1		G-101	cccccccc-1111-1111-1111-111111111111	dev1_On	Включено		working	100	LOCAL	dev1.on			
+2		G-101	cccccccc-1111-1111-1111-111111111111	dev1_Off	Выключено		waiting	0	LOCAL	dev1.off			
+3		G-102	dddddddd-2222-2222-2222-222222222222	dev2_Temp	Температура		info	75	LOCAL	dev2.temp			
+4		G-103	eeeeeeee-3333-3333-3333-333333333333	dev3_Error	Ошибка датчика		alarm	100	LOCAL	dev3.error			

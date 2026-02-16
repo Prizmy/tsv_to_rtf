@@ -1,0 +1,20 @@
+
+database:
+  host: localhost
+  port: 5433
+  user: postgres
+  password: postgres
+  dbname: biocad
+  sslmode: disable
+
+directories:
+  input: ./data/input   # директория для входящих .tsv файлов
+  output: ./data/output # директория для сгенерированных отчётов
+
+# Периодичность сканирования (секунды)
+scan_interval: 10
+
+# HTTP API
+server:
+  host: 0.0.0.0
+  port: 8080

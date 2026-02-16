@@ -1,0 +1,7 @@
+#номер	mqtt	инвентарный	гуид	id сообщения	текст сообщения	среда	класс сообщения	уровень	Зона	адрес	блок	тип	бит	invert_bit
+n	mqtt	invid	unit_guid	msg_id	text	context	class	level	area	addr	block	type	bit	invert_bit
+1		G-001	aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa	unit1_Status	Статус устройства		info	50	LOCAL	unit1.status			
+2		G-001	aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa	unit1_Alarm	Авария		alarm	100	LOCAL	unit1.alarm			
+3		G-001	aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa	unit1_Warning	Предупреждение		warning	80	LOCAL	unit1.warning			
+4		G-002	bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb	unit2_Status	Статус		working	100	LOCAL	unit2.status			
+5		G-002	bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb	unit2_Defrost	Разморозка		waiting	100	LOCAL	unit2.defrost			

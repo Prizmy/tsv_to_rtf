@@ -1,0 +1,28 @@
+# Собранный бинарник
+biocad.exe
+biocad
+/biocad
+
+# Go
+vendor/
+*.test
+*.out
+__debug_bin
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Логи и временные файлы
+*.log
+.env
+.env.local
