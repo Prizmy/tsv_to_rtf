@@ -14,6 +14,9 @@ directories:
 # Периодичность сканирования (секунды)
 scan_interval: 10
 
+# Количество воркеров для обработки файлов
+workers: 3
+
 # HTTP API
 server:
   host: 0.0.0.0

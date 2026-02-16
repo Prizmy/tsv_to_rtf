@@ -25,6 +25,17 @@ func New(repo *repository.Repository, outputDir string) *Processor {
 
 // Process обрабатывает один файл: парсит, сохраняет в БД, генерирует отчёты, помечает обработанным
 func (p *Processor) Process(ctx context.Context, filePath string) error {
+	claimed, err := p.repo.TryClaimProcessing(ctx, filePath)
+	if err != nil {
+		return err
+	}
+	if !claimed {
+		return nil // другой воркер уже обрабатывает
+	}
+	defer func() {
+		_ = p.repo.ReleaseProcessing(ctx, filePath)
+	}()
+
 	f, err := os.Open(filePath)
 	if err != nil {
 		return err

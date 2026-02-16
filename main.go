@@ -9,6 +9,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"syscall"
+	"time"
 
 	"biocad/internal/api"
 	"biocad/internal/config"
@@ -55,8 +56,7 @@ func main() {
 	outputAbs, _ := filepath.Abs(cfg.Directories.Output)
 	proc := processor.New(repo, outputAbs)
 
-	worker := processor.NewWorker(proc)
-	go worker.Run(ctx, fileChan)
+	go processor.RunPool(ctx, proc, fileChan, cfg.Workers)
 
 	scn := scanner.New(inputAbs, cfg.ScanInterval, repo, fileChan)
 	go scn.Run(ctx)
@@ -76,6 +76,11 @@ func main() {
 	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
 	<-sigCh
 
+	log.Println("Остановка сервиса...")
 	cancel()
+
+	if err := srv.ShutdownWithTimeout(10 * time.Second); err != nil {
+		log.Printf("Ошибка graceful shutdown API: %v", err)
+	}
 	fmt.Println("\nСервис остановлен")
 }

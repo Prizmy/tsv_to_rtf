@@ -11,6 +11,7 @@ type Config struct {
 	Database     DatabaseConfig     `yaml:"database"`
 	Directories  DirectoriesConfig  `yaml:"directories"`
 	ScanInterval int                `yaml:"scan_interval"`
+	Workers      int                `yaml:"workers"`
 	Server       ServerConfig       `yaml:"server"`
 }
 
@@ -53,6 +54,9 @@ func Load(path string) (*Config, error) {
 
 	if cfg.ScanInterval <= 0 {
 		cfg.ScanInterval = 10
+	}
+	if cfg.Workers <= 0 {
+		cfg.Workers = 3
 	}
 	if cfg.Database.SSLMode == "" {
 		cfg.Database.SSLMode = "disable"

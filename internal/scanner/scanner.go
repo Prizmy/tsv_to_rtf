@@ -66,6 +66,14 @@ func (s *Scanner) scan(ctx context.Context) {
 		if processed {
 			continue
 		}
+		processing, err := s.repo.IsProcessing(ctx, path)
+		if err != nil {
+			log.Printf("[Scanner] Ошибка проверки обработки %s: %v", path, err)
+			continue
+		}
+		if processing {
+			continue
+		}
 
 		select {
 		case s.fileChan <- path:
